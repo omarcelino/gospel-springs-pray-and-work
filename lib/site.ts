@@ -17,7 +17,9 @@ export interface NavItem {
 }
 
 // Structure follows the reference site: grouped top-level items with dropdowns.
-export const NAV: NavItem[] = [
+import { GIVING_READY } from '@/lib/giving';
+
+const ALL_NAV: NavItem[] = [
   { label: 'Home', href: '/' },
   {
     label: 'About',
@@ -46,6 +48,11 @@ export const NAV: NavItem[] = [
   { label: 'FAQ', href: '/faq' },
 ];
 
+// While giving is switched off, no menu or footer link points to /giving.
+export const NAV: NavItem[] = GIVING_READY
+  ? ALL_NAV
+  : ALL_NAV.filter(item => item.href !== '/giving');
+
 // Pages that exist as placeholders until their content is built.
 export const PLACEHOLDER_ROUTES: { slug: string[]; title: string }[] = [
   { slug: ['about'], title: 'About Our Church' },
@@ -56,7 +63,6 @@ export const PLACEHOLDER_ROUTES: { slug: string[]; title: string }[] = [
   { slug: ['events'], title: 'Events' },
   { slug: ['stories'], title: 'Stories & Testimonies' },
   { slug: ['resources'], title: 'Resources' },
-  { slug: ['giving'], title: 'Give / Get Involved' },
   { slug: ['contact'], title: 'Contact' },
   { slug: ['faq'], title: 'FAQ' },
   { slug: ['privacy'], title: 'Privacy Policy' },

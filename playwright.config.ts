@@ -10,7 +10,8 @@ export default defineConfig({
     timeout: 180_000,
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'unit', testMatch: /mpesa\/.*\.spec\.ts/ },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: /mpesa\/.*/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: /mpesa\/.*/ },
   ],
 });

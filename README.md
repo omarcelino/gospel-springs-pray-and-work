@@ -56,3 +56,17 @@ On `/events/pray-and-work`, choose **Add event to calendar** and open the `.ics`
 ## Placeholders
 
 Church facts that the church has not yet confirmed are shown as labelled placeholders (for example "To be confirmed"). Do not publish those values until they are verified.
+
+## Giving (M-Pesa)
+
+Giving is switched off. `lib/giving.ts` sets `GIVING_READY = false`, so:
+
+- `/giving` shows a placeholder page.
+- No menu item, footer link or home-page button links to giving.
+- Till, Paybill and Send Money numbers are all `null`. A method appears only when its number and registered name are both set.
+
+M-Pesa server settings are listed in `.env.example` (all empty). Real values go in Vercel project settings or a local `.env.local`, never in the repository and never with a `NEXT_PUBLIC_` prefix.
+
+Not yet built: the STK Push client, the status and callback routes, and rate limiting. They are waiting for the Safaricom Daraja documentation to be checked. Go-live steps will be added to this section when that work is done.
+
+To switch giving off quickly after it goes live, set `GIVING_READY = false` in `lib/giving.ts` and redeploy.
