@@ -3,6 +3,7 @@ import { test } from '@playwright/test';
 // Review pack: one full-page screenshot per page, desktop and mobile.
 // Output: docs/review/screenshots/<page>-<project>.png
 const pages = [
+  { name: 'home', path: '/' },
   { name: 'event', path: '/events/pray-and-work' },
   { name: 'media', path: '/media' },
   { name: 'giving', path: '/giving' },

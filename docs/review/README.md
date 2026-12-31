@@ -5,6 +5,7 @@ Each page has a desktop and a mobile image in `screenshots/`.
 
 | Page | Route | Status | Screenshot (desktop / mobile) |
 | --- | --- | --- | --- |
+| Church home | `/` | Built: announcement, hero, mission, statistics placeholders, ministries, event card, stories, sermons, contact | `home-desktop.png` / `home-mobile.png` |
 | Pray & Work! event | `/events/pray-and-work` | Built: poster, countdown, calendar download, directions | `event-desktop.png` / `event-mobile.png` |
 | Sermons & Media | `/media` | Built: subscribe and watch buttons; video list empty until verified | `media-desktop.png` / `media-mobile.png` |
 | Give / Get Involved | `/giving` | Placeholder (giving switched off until details are confirmed) | `giving-desktop.png` / `giving-mobile.png` |

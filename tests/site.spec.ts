@@ -1,11 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { CHURCH_SITE_READY, EVENT_PATH, NAV, PLACEHOLDER_ROUTES } from '../lib/site';
 
-test('home redirects to the event page until the church content is ready', async ({ request }) => {
-  test.skip(CHURCH_SITE_READY, 'the full home page is live');
+test('home page is served directly, without a redirect', async ({ request }) => {
   const res = await request.get('/', { maxRedirects: 0 });
-  expect(res.status()).toBe(307);
-  expect(res.headers().location).toBe(EVENT_PATH);
+  expect(res.status()).toBe(200);
+  expect(res.headers().location).toBeUndefined();
 });
 
 test('event page has no unfinished content and loads without errors', async ({ page }) => {
@@ -26,7 +25,6 @@ test('countdown stays on one row on small phones', async ({ page }) => {
 });
 
 test('home page renders the church identity and announcement', async ({ page }) => {
-  test.skip(!CHURCH_SITE_READY, 'home redirects to the event page');
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: /Gospel Springs/ })).toBeVisible();
   await expect(page.getByRole('complementary', { name: 'Announcement' })).toContainText('Pray & Work!');
