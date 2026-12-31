@@ -4,7 +4,7 @@
 export const PRAY_AND_WORK = {
   title: 'Pray & Work!',
   start: new Date('2027-01-03T09:00:00+03:00'),
-  end: new Date('2027-01-03T11:00:00+03:00'),
+  end: new Date('2027-01-03T13:00:00+03:00'),
   venue: 'Gospel Springs Kitale',
   location: 'Gospel Springs Kitale, Kitale, Kenya',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=1.074918,34.996868',
@@ -49,7 +49,7 @@ export function buildPrayAndWorkIcs(now: Date = new Date()): string {
     'BEGIN:VCALENDAR',
     'BEGIN:VEVENT',
     'DTSTART:20270103T060000Z',
-    'DTEND:20270103T080000Z',
+    'DTEND:20270103T100000Z',
     'END:VEVENT',
     'END:VCALENDAR',
   ];

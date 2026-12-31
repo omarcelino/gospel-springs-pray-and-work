@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
 import { PRAY_AND_WORK } from '@/lib/event';
 import { palette } from '@/lib/palette';
 
@@ -51,15 +50,15 @@ export default function Countdown() {
     : [['--', 'DAYS'], ['--', 'HOURS'], ['--', 'MINUTES'], ['--', 'SECONDS']];
 
   return (
-    <Stack direction="row" spacing={{ xs: 1, sm: 2 }} aria-label="Time remaining" role="timer" sx={{ flexWrap: 'wrap', justifyContent: 'center' }}>
+    <Box aria-label="Time remaining" role="timer" sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: { xs: 1, sm: 2 }, maxWidth: 520, mx: 'auto' }}>
       {units.map(([value, label]) => (
-        <Box key={label} sx={{ minWidth: { xs: 72, sm: 110 }, textAlign: 'center', p: 2, borderRadius: 3, bgcolor: palette.navy, color: palette.cream, border: '1px solid rgba(216,182,108,0.35)' }}>
-          <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '2rem', sm: '2.6rem' }, fontWeight: 800, color: palette.gold, lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+        <Box key={label} sx={{ textAlign: 'center', px: { xs: 0.5, sm: 2 }, py: 2, borderRadius: { xs: 2, sm: 3 }, bgcolor: palette.navy, color: palette.cream, border: '1px solid rgba(216,182,108,0.35)' }}>
+          <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '1.8rem', sm: '2.6rem' }, fontWeight: 800, color: palette.gold, lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
             {value}
           </Typography>
-          <Typography variant="caption" sx={{ letterSpacing: '0.14em' }}>{label}</Typography>
+          <Typography variant="caption" sx={{ letterSpacing: { xs: '0.04em', sm: '0.14em' }, fontSize: { xs: '0.68rem', sm: '0.75rem' } }}>{label}</Typography>
         </Box>
       ))}
-    </Stack>
+    </Box>
   );
 }

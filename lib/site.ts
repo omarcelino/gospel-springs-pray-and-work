@@ -10,6 +10,14 @@ export const SITE = {
   themeColor: '#090b1c',
 } as const;
 
+// Set to true once the church has supplied the home page and section content.
+// While false, "/" redirects to the event page and unfinished links are hidden.
+export const CHURCH_SITE_READY: boolean = false;
+
+import { GIVING_READY } from '@/lib/giving';
+
+export const EVENT_PATH = '/events/pray-and-work';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -17,9 +25,7 @@ export interface NavItem {
 }
 
 // Structure follows the reference site: grouped top-level items with dropdowns.
-import { GIVING_READY } from '@/lib/giving';
-
-const ALL_NAV: NavItem[] = [
+const FULL_NAV: NavItem[] = [
   { label: 'Home', href: '/' },
   {
     label: 'About',
@@ -48,10 +54,17 @@ const ALL_NAV: NavItem[] = [
   { label: 'FAQ', href: '/faq' },
 ];
 
-// While giving is switched off, no menu or footer link points to /giving.
+// Only finished pages, used until CHURCH_SITE_READY is true.
+const EVENT_NAV: NavItem[] = [
+  { label: 'Pray & Work!', href: EVENT_PATH },
+  { label: 'Sermons & Media', href: '/media' },
+];
+
+// While giving is switched off (GIVING_READY), no menu item links to /giving.
+const BASE_NAV: NavItem[] = CHURCH_SITE_READY ? FULL_NAV : EVENT_NAV;
 export const NAV: NavItem[] = GIVING_READY
-  ? ALL_NAV
-  : ALL_NAV.filter(item => item.href !== '/giving');
+  ? BASE_NAV
+  : BASE_NAV.filter(item => item.href !== '/giving');
 
 // Pages that exist as placeholders until their content is built.
 export const PLACEHOLDER_ROUTES: { slug: string[]; title: string }[] = [

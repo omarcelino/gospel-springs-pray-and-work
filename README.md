@@ -51,9 +51,11 @@ The older static-site setup (no build, project root as output) and Render Static
 
 ## Test the calendar download
 
-On `/events/pray-and-work`, choose **Add event to calendar** and open the `.ics` file in a text editor. It should contain `DTSTART:20270103T060000Z` (09:00 EAT) and `DTEND:20270103T080000Z` (11:00 EAT), a generated UTC `DTSTAMP`, and the expected summary, description and venue. Importing it into a calendar app should show Sunday, 3 January 2027 at 9:00 AM in the local timezone.
+On `/events/pray-and-work`, choose **Add event to calendar** and open the `.ics` file in a text editor. It should contain `DTSTART:20270103T060000Z` (09:00 EAT) and `DTEND:20270103T100000Z` (13:00 EAT), a generated UTC `DTSTAMP`, and the expected summary, description and venue. Importing it into a calendar app should show Sunday, 3 January 2027 at 9:00 AM in the local timezone.
 
 ## Placeholders
+
+`CHURCH_SITE_READY` in `lib/site.ts` is `false` until the church supplies its content. While it is `false`, `/` redirects to the event page, and the menu and footer hide unfinished pages, contact details and the newsletter form. Set it to `true` to restore the full site.
 
 Church facts that the church has not yet confirmed are shown as labelled placeholders (for example "To be confirmed"). Do not publish those values until they are verified.
 

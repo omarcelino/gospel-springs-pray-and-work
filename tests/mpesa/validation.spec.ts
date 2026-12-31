@@ -15,6 +15,7 @@ test.describe('phone numbers', () => {
     expect(normalizePhone('254712345678')).toBe('254712345678');
     expect(normalizePhone('0712 345 678')).toBe('254712345678');
     expect(normalizePhone('0712-345-678')).toBe('254712345678');
+    expect(normalizePhone('712345678')).toBeNull(); // bare 9-digit numbers are not an accepted format
   });
 
   test('rejects malformed or non-mobile numbers', () => {
