@@ -42,7 +42,7 @@ The page uses `<picture>` with WebP first and the original PNG in `<img>` as fal
 
 ## Configure the public domain and social previews
 
-The `og:url`, `og:image`, and `twitter:image` metadata in `index.html` point to the live site, `https://pray-and-work-kitale.onrender.com`. If the site moves to another domain, update all three.
+The `og:url`, `og:image`, and `twitter:image` metadata in `index.html` point to the live site, `https://pray-and-work-kitale.vercel.app`. If the site moves to another domain, update all three.
 
 After deployment, verify that the page URL and poster URL both load publicly over HTTPS and return successful responses. Then use the current sharing preview/debugger for each target platform (such as Facebook Sharing Debugger and the X/Twitter Card validator where available) to request a fresh scrape. WhatsApp generally reads Open Graph metadata when its link preview is generated; send the public URL in a test chat after deployment, and account for cached previews if the metadata was recently changed.
 
