@@ -8,15 +8,19 @@ let countdownInterval;
 function updateCountdown() {
   const remaining = eventDate - Date.now();
   if (remaining <= 0) {
-    const message = Date.now() < eventEndDate
-      ? 'The gathering has begun. Welcome!'
-      : 'Thank you for being part of the gathering!';
-    countdown.innerHTML = `<p class="event-live">${message}</p>`;
-    if (countdownInterval) {
+    const hasEnded = Date.now() >= eventEndDate;
+    const message = hasEnded
+      ? 'Thank you for being part of the gathering!'
+      : 'The gathering has begun. Welcome!';
+    if (countdown.textContent !== message) {
+      countdown.innerHTML = `<p class="event-live">${message}</p>`;
+    }
+    // Keep ticking during the event so an open page reaches the closing message.
+    if (hasEnded && countdownInterval) {
       clearInterval(countdownInterval);
       countdownInterval = undefined;
     }
-    return false;
+    return !hasEnded;
   }
 
   const days = Math.floor(remaining / 86400000);

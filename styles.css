@@ -62,11 +62,11 @@ a {
 }
 
 .brand strong {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .brand small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--gold);
   letter-spacing: 3px;
   margin-top: 5px;
@@ -76,7 +76,7 @@ a {
   display: flex;
   gap: 35px;
   color: #d3d0da;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .nav a:hover,.text-link:hover {
@@ -84,7 +84,7 @@ a {
 }
 
 .nav-cta {
-  font-size: 12px;
+  font-size: 13px;
   border: 1px solid var(--line);
   padding: 11px 18px;
   color: var(--gold2);
@@ -142,7 +142,7 @@ a {
 }
 
 .eyebrow,.section-kicker {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 3px;
   color: var(--gold);
   font-weight: 700;
@@ -192,7 +192,7 @@ h1 span {
 }
 
 .verse-ref {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 3px;
   color: var(--gold);
   font-weight: 700;
@@ -201,7 +201,7 @@ h1 span {
 .hero-intro {
   max-width: 430px;
   color: #bdbbc8;
-  font-size: 14px;
+  font-size: 16px;
   margin: 24px 0 30px;
 }
 
@@ -217,10 +217,11 @@ h1 span {
   justify-content: center;
   gap: 25px;
   padding: 15px 22px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .5px;
   transition: .2s;
+  white-space: nowrap;
 }
 
 .button-gold {
@@ -235,7 +236,7 @@ h1 span {
 }
 
 .text-link {
-  font-size: 11px;
+  font-size: 13px;
   color: #e6e0d7;
 }
 
@@ -264,12 +265,12 @@ h1 span {
 }
 
 .hero-date b {
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 1.4px;
 }
 
 .hero-date small {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 2px;
   margin-top: 4px;
@@ -303,6 +304,7 @@ h1 span {
 .poster-image {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 530px;
   object-fit: cover;
   object-position: top;
@@ -312,16 +314,16 @@ h1 span {
 }
 
 .art-caption {
-  position: absolute;
-  right: -35px;
-  bottom: 30px;
+  position: relative;
+  width: fit-content;
+  margin: 16px auto 0;
   background: #11152d;
   border: 1px solid var(--gold);
   padding: 13px 18px;
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.3px;
   line-height: 1.6;
   z-index: 2;
@@ -340,7 +342,7 @@ h1 span {
   justify-content: center;
   gap: 20px;
   color: #a6a2b2;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 3px;
 }
 
@@ -394,7 +396,7 @@ h1 span {
 }
 
 .time-box span {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 2px;
   color: #817b70;
 }
@@ -438,7 +440,7 @@ h1 span {
 }
 
 .about-content>p,.speaker-copy>p,.details-heading>p {
-  font-size: 14px;
+  font-size: 16px;
   color: #c1bfca;
   line-height: 1.9;
 }
@@ -451,7 +453,7 @@ h1 span {
 }
 
 .scripture-card span,.scripture-card b {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: var(--gold);
 }
@@ -501,7 +503,7 @@ h1 span {
   background: var(--gold);
   color: #171322;
   padding: 11px 18px;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 2px;
   font-weight: 700;
   z-index: 2;
@@ -559,7 +561,7 @@ h1 span {
 
 .detail-row small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: var(--gold);
   margin-bottom: 6px;
@@ -572,7 +574,7 @@ h1 span {
 }
 
 .detail-row p {
-  font-size: 11px;
+  font-size: 15px;
   color: #aaa8b7;
   margin: 4px 0 0;
 }
@@ -590,7 +592,7 @@ h1 span {
   border: 0;
   color: #d8c18d;
   font: inherit;
-  font-size: 11px;
+  font-size: 13px;
   padding: 17px 0 0;
   cursor: pointer;
 }
@@ -624,7 +626,7 @@ h1 span {
 
 .closing p {
   color: #bdbbc8;
-  font-size: 13px;
+  font-size: 15px;
   margin: 0 0 27px;
 }
 
@@ -639,19 +641,19 @@ h1 span {
 }
 
 .footer p {
-  font-size: 10px;
+  font-size: 12px;
   color: #a9a6b4;
 }
 
 .back-top {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   color: var(--gold);
 }
 
 .copyright {
   width: 100%;
-  font-size: 9px;
+  font-size: 12px;
   color: #777586;
   text-align: center;
   margin-top: 14px;
@@ -701,10 +703,6 @@ h1 span {
 
   .hero-art {
     max-width: 340px;
-  }
-
-  .art-caption {
-    right: -15px;
   }
 
   .about,.speaker,.details {
@@ -774,12 +772,17 @@ h1 span {
     max-width: 520px;
   }
 
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 18px 24px;
+  }
+
   .hero h1 {
     font-size: clamp(68px,18vw,100px);
   }
 
   .hero-intro {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .hero-date {
@@ -798,7 +801,7 @@ h1 span {
   .hero-bottom {
     margin-top: 35px;
     gap: 10px;
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .hero-bottom i {
@@ -830,7 +833,7 @@ h1 span {
   }
 
   .time-box span {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .time-colon {
