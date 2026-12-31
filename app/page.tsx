@@ -17,6 +17,7 @@ import SectionHeading from '@/components/SectionHeading';
 import SubscribeButton from '@/components/SubscribeButton';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import { YOUTUBE_CHANNEL, featuredItem } from '@/lib/youtube';
+import { GIVING_READY } from '@/lib/giving';
 import OpenInNew from '@mui/icons-material/OpenInNew';
 import { ImagePlaceholder, ToConfirm } from '@/components/Placeholder';
 import { palette } from '@/lib/palette';
@@ -213,8 +214,8 @@ export default function HomePage() {
         )}
       </Container>
 
-      {/* 10. Giving and getting involved: no payment details until confirmed */}
-      <Box component="section" aria-labelledby="giving-heading" sx={{ bgcolor: palette.navy, color: palette.cream, py: { xs: 8, md: 10 } }}>
+      {GIVING_READY && (
+              <Box component="section" aria-labelledby="giving-heading" sx={{ bgcolor: palette.navy, color: palette.cream, py: { xs: 8, md: 10 } }}>
         <Container maxWidth="md" sx={{ textAlign: 'center' }}>
           <Typography variant="overline" sx={{ color: palette.gold }}>Give &amp; get involved</Typography>
           <Typography id="giving-heading" variant="h2" sx={{ fontSize: { xs: '2rem', md: '2.6rem' }, my: 2 }}>
@@ -228,6 +229,7 @@ export default function HomePage() {
           </Button>
         </Container>
       </Box>
+      )}
 
       {/* 11. Contact */}
       <Container maxWidth="lg" component="section" aria-labelledby="contact-heading" sx={{ py: { xs: 8, md: 10 } }}>
