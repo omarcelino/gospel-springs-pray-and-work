@@ -14,8 +14,6 @@ export const SITE = {
 // While false, "/" redirects to the event page and unfinished links are hidden.
 export const CHURCH_SITE_READY: boolean = true;
 
-import { GIVING_READY } from '@/lib/giving';
-
 export const EVENT_PATH = '/events/pray-and-work';
 
 export interface NavItem {
@@ -60,11 +58,8 @@ const EVENT_NAV: NavItem[] = [
   { label: 'Sermons & Media', href: '/media' },
 ];
 
-// While giving is switched off (GIVING_READY), no menu item links to /giving.
-const BASE_NAV: NavItem[] = CHURCH_SITE_READY ? FULL_NAV : EVENT_NAV;
-export const NAV: NavItem[] = GIVING_READY
-  ? BASE_NAV
-  : BASE_NAV.filter(item => item.href !== '/giving');
+// /giving is listed in the menu; the page itself stays a placeholder until GIVING_READY is true.
+export const NAV: NavItem[] = CHURCH_SITE_READY ? FULL_NAV : EVENT_NAV;
 
 // Pages that exist as placeholders until their content is built.
 export const PLACEHOLDER_ROUTES: { slug: string[]; title: string }[] = [
