@@ -42,7 +42,7 @@ The page uses `<picture>` with WebP first and the original PNG in `<img>` as fal
 
 ## Configure the public domain and social previews
 
-Before production, replace `YOUR_PRODUCTION_DOMAIN.example` in the `og:url`, `og:image`, and `twitter:image` metadata in `index.html` with the real public hostname. For example, if the site is hosted at `https://events.example.org`, set `og:url` to `https://events.example.org/` and the image metadata to `https://events.example.org/assets/event-poster.png`. The `.example` host is a placeholder and must not be used as the production domain.
+The `og:url`, `og:image`, and `twitter:image` metadata in `index.html` point to the live site, `https://pray-and-work-kitale.onrender.com`. If the site moves to another domain, update all three.
 
 After deployment, verify that the page URL and poster URL both load publicly over HTTPS and return successful responses. Then use the current sharing preview/debugger for each target platform (such as Facebook Sharing Debugger and the X/Twitter Card validator where available) to request a fresh scrape. WhatsApp generally reads Open Graph metadata when its link preview is generated; send the public URL in a test chat after deployment, and account for cached previews if the metadata was recently changed.
 
@@ -51,14 +51,14 @@ After deployment, verify that the page URL and poster URL both load publicly ove
 1. Import the existing repository in Vercel (or upload the project through a supported workflow).
 2. Select **Other** as the framework preset.
 3. Keep the build command empty; use the project root as the output directory (`.` if Vercel asks for one).
-4. Deploy the static files, then add the production domain in Vercel and configure the metadata placeholders above to match it.
+4. Deploy the static files, then add the production domain in Vercel and update the metadata URLs above to match it.
 5. Confirm that `/`, `/assets/event-poster.png`, and `/assets/event-poster.webp` are publicly reachable.
 
 ## Deploy on Render Static Sites
 
 1. Create a **Static Site** in Render and connect the repository.
 2. Set the publish directory to `.` (the project root). No build command is needed.
-3. Deploy the static files, then configure the production custom domain in Render and update the metadata placeholders in `index.html` to match.
+3. Deploy the static files, then configure the production custom domain in Render and update the metadata URLs in `index.html` to match.
 4. Confirm that `/`, `/assets/event-poster.png`, and `/assets/event-poster.webp` are publicly reachable.
 
 Neither host needs environment variables or a server-side runtime for this site.
