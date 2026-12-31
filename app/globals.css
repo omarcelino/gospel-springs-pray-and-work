@@ -1,0 +1,21 @@
+/* Only global rules that MUI cannot express: skip link and reduced-motion support. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 1300;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #d8b66c;
+  color: #090b1c;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
