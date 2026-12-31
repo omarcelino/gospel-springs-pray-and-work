@@ -7,13 +7,21 @@ test('giving page shows the placeholder while giving is switched off', async ({ 
   await expect(page.getByText('Content in preparation')).toBeVisible();
 });
 
-test('no menu item links to giving while it is switched off', async () => {
-  expect(NAV.some(item => item.href === '/giving')).toBe(false);
+test('the menu links to the giving page, which stays a placeholder', async ({ page, isMobile }) => {
+  expect(NAV.some(item => item.href === '/giving')).toBe(true);
+  await page.goto('/');
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Open navigation menu' }).click();
+    await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: /Give/ })).toBeVisible();
+  } else {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: /Give/ })).toBeVisible();
+  }
 });
 
-test('home page hides the giving call to action while it is switched off', async ({ page }) => {
+test('home page hides the giving call to action while giving is switched off', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Give / get involved' })).toHaveCount(0);
+  await expect(page.getByRole('main').getByRole('link', { name: 'Give / get involved' })).toHaveCount(0);
 });
 
 test('giving API routes return 404 while giving is switched off', async ({ request }) => {
