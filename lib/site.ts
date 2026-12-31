@@ -14,6 +14,8 @@ export const SITE = {
 // While false, "/" redirects to the event page and unfinished links are hidden.
 export const CHURCH_SITE_READY: boolean = false;
 
+import { GIVING_READY } from '@/lib/giving';
+
 export const EVENT_PATH = '/events/pray-and-work';
 
 export interface NavItem {
@@ -58,7 +60,11 @@ const EVENT_NAV: NavItem[] = [
   { label: 'Sermons & Media', href: '/media' },
 ];
 
-export const NAV: NavItem[] = CHURCH_SITE_READY ? FULL_NAV : EVENT_NAV;
+// While giving is switched off (GIVING_READY), no menu item links to /giving.
+const BASE_NAV: NavItem[] = CHURCH_SITE_READY ? FULL_NAV : EVENT_NAV;
+export const NAV: NavItem[] = GIVING_READY
+  ? BASE_NAV
+  : BASE_NAV.filter(item => item.href !== '/giving');
 
 // Pages that exist as placeholders until their content is built.
 export const PLACEHOLDER_ROUTES: { slug: string[]; title: string }[] = [
@@ -70,7 +76,6 @@ export const PLACEHOLDER_ROUTES: { slug: string[]; title: string }[] = [
   { slug: ['events'], title: 'Events' },
   { slug: ['stories'], title: 'Stories & Testimonies' },
   { slug: ['resources'], title: 'Resources' },
-  { slug: ['giving'], title: 'Give / Get Involved' },
   { slug: ['contact'], title: 'Contact' },
   { slug: ['faq'], title: 'FAQ' },
   { slug: ['privacy'], title: 'Privacy Policy' },
