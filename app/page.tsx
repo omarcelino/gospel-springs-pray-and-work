@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 import Image from 'next/image';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -21,7 +20,6 @@ import { GIVING_READY } from '@/lib/giving';
 import OpenInNew from '@mui/icons-material/OpenInNew';
 import { ImagePlaceholder, ToConfirm } from '@/components/Placeholder';
 import { palette } from '@/lib/palette';
-import { CHURCH_SITE_READY, EVENT_PATH } from '@/lib/site';
 
 // Proposed categories from the approved plan. Not confirmed church programmes.
 const MINISTRIES = ['Worship', 'Youth', 'Children', "Women's Ministry", "Men's Ministry", 'Prayer', 'Evangelism', 'Community Outreach'];
@@ -29,9 +27,6 @@ const MINISTRIES = ['Worship', 'Youth', 'Children', "Women's Ministry", "Men's M
 const STATS = ['Members', 'Years in Kitale', 'Ministries', 'Outreach projects'];
 
 export default function HomePage() {
-  // Temporary (307) redirect until the church content is ready.
-  if (!CHURCH_SITE_READY) redirect(EVENT_PATH);
-
   return (
     <>
       {/* 1. Announcement banner */}
