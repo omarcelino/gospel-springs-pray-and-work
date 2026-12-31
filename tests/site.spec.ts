@@ -1,7 +1,32 @@
 import { test, expect } from '@playwright/test';
-import { NAV, PLACEHOLDER_ROUTES } from '../lib/site';
+import { CHURCH_SITE_READY, EVENT_PATH, NAV, PLACEHOLDER_ROUTES } from '../lib/site';
+
+test('home redirects to the event page until the church content is ready', async ({ request }) => {
+  test.skip(CHURCH_SITE_READY, 'the full home page is live');
+  const res = await request.get('/', { maxRedirects: 0 });
+  expect(res.status()).toBe(307);
+  expect(res.headers().location).toBe(EVENT_PATH);
+});
+
+test('event page has no unfinished content and loads without errors', async ({ page }) => {
+  test.skip(CHURCH_SITE_READY, 'placeholders are hidden only before the full site is live');
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(EVENT_PATH);
+  await expect(page.getByRole('timer').getByText('--')).toHaveCount(0);
+  await expect(page.getByText(/to be confirmed|not connected yet/i)).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('countdown stays on one row on small phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto(EVENT_PATH);
+  const rows = await page.getByRole('timer').evaluate(el => new Set([...el.children].map(c => (c as HTMLElement).offsetTop)).size);
+  expect(rows).toBe(1);
+});
 
 test('home page renders the church identity and announcement', async ({ page }) => {
+  test.skip(!CHURCH_SITE_READY, 'home redirects to the event page');
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: /Gospel Springs/ })).toBeVisible();
   await expect(page.getByRole('complementary', { name: 'Announcement' })).toContainText('Pray & Work!');
@@ -58,21 +83,21 @@ test('add to calendar downloads a valid .ics file', async ({ page }) => {
   const fs = await import('node:fs/promises');
   const ics = await fs.readFile(path!, 'utf8');
   expect(ics).toContain('DTSTART:20270103T060000Z');
-  expect(ics).toContain('DTEND:20270103T080000Z');
+  expect(ics).toContain('DTEND:20270103T100000Z');
   expect(ics).toContain('LOCATION:Gospel Springs Kitale\\, Kitale\\, Kenya');
 });
 
 test('mobile navigation drawer opens and lists the sections', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'drawer is used on small screens only');
-  await page.goto('/');
+  await page.goto(EVENT_PATH);
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   const nav = page.getByRole('navigation', { name: 'Mobile navigation' });
   await expect(nav).toBeVisible();
-  await expect(nav.getByText('Ministries')).toBeVisible();
+  await expect(nav.getByText(NAV[NAV.length - 1].label)).toBeVisible();
 });
 
 test('desktop dropdown opens and offers the About children', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'dropdowns are used on desktop only');
+  test.skip(isMobile || !CHURCH_SITE_READY, 'dropdowns are used on desktop, on the full site only');
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto('/');
   await page.getByRole('button', { name: 'About' }).click();

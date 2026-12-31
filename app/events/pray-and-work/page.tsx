@@ -18,7 +18,7 @@ import Countdown from '@/components/Countdown';
 import AddToCalendarButton from '@/components/AddToCalendarButton';
 import SectionHeading from '@/components/SectionHeading';
 import { PRAY_AND_WORK } from '@/lib/event';
-import { SITE } from '@/lib/site';
+import { CHURCH_SITE_READY, SITE } from '@/lib/site';
 import { palette } from '@/lib/palette';
 
 const path = '/events/pray-and-work';
@@ -196,9 +196,9 @@ export default function PrayAndWorkPage() {
           <Button href="#details" variant="contained" color="secondary" size="large" endIcon={<ArrowForward />}>
             Join us on 3 January
           </Button>
-          <Typography sx={{ mt: 4 }}>
+          {CHURCH_SITE_READY && <Typography sx={{ mt: 4 }}>
             <Link href="/" style={{ color: palette.gold }}>Back to the church home</Link>
-          </Typography>
+          </Typography>}
         </Container>
       </Box>
     </>

@@ -8,7 +8,7 @@ import Chip from '@mui/material/Chip';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { NAV } from '@/lib/site';
+import { CHURCH_SITE_READY, NAV } from '@/lib/site';
 import { palette } from '@/lib/palette';
 import Brand from './Brand';
 
@@ -24,11 +24,11 @@ export default function SiteFooter() {
             <Typography sx={{ mt: 2, color: '#c9c6d4', maxWidth: 360 }}>
               A church community in Kitale, Kenya. All are welcome.
             </Typography>
-            <Stack spacing={1} sx={{ mt: 3, color: '#c9c6d4' }}>
-              <Typography>Address: <Chip size="small" label="To be confirmed" sx={chipSx} /></Typography>
-              <Typography>Phone / WhatsApp: <Chip size="small" label="To be confirmed" sx={chipSx} /></Typography>
-              <Typography>Email: <Chip size="small" label="To be confirmed" sx={chipSx} /></Typography>
-            </Stack>
+            {CHURCH_SITE_READY && <Stack spacing={1} sx={{ mt: 3, color: '#c9c6d4' }}>
+              <Typography>Address: <Chip component="span" size="small" label="To be confirmed" sx={chipSx} /></Typography>
+              <Typography>Phone / WhatsApp: <Chip component="span" size="small" label="To be confirmed" sx={chipSx} /></Typography>
+              <Typography>Email: <Chip component="span" size="small" label="To be confirmed" sx={chipSx} /></Typography>
+            </Stack>}
           </Grid>
 
           <Grid size={{ xs: 12, sm: 6, md: 2 }}>
@@ -42,7 +42,7 @@ export default function SiteFooter() {
             </Stack>
           </Grid>
 
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          {CHURCH_SITE_READY && <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Typography variant="overline" sx={columnHeading} component="h2">Stay updated</Typography>
             <Typography variant="body2" sx={{ color: '#c9c6d4', mb: 2 }}>
               Newsletter sign-up is not connected yet. A delivery service must be chosen first.
@@ -51,15 +51,15 @@ export default function SiteFooter() {
               <TextField size="small" type="email" label="Email address" disabled sx={darkField} />
               <Button type="submit" variant="contained" color="secondary" disabled>Subscribe</Button>
             </Stack>
-          </Grid>
+          </Grid>}
 
-          <Grid size={{ xs: 12, md: 3 }}>
+          {CHURCH_SITE_READY && <Grid size={{ xs: 12, md: 3 }}>
             <Typography variant="overline" sx={columnHeading} component="h2">Policies</Typography>
             <Stack spacing={1}>
               <Link href="/privacy" style={{ color: '#e9e4f2' }}>Privacy policy</Link>
               <Link href="/terms" style={{ color: '#e9e4f2' }}>Terms &amp; conditions</Link>
             </Stack>
-          </Grid>
+          </Grid>}
         </Grid>
 
         <Divider sx={{ borderColor: 'rgba(216,182,108,0.25)', my: 4 }} />
