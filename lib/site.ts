@@ -12,7 +12,7 @@ export const SITE = {
 
 // Set to true once the church has supplied the home page and section content.
 // While false, "/" redirects to the event page and unfinished links are hidden.
-export const CHURCH_SITE_READY: boolean = false;
+export const CHURCH_SITE_READY: boolean = true;
 
 import { GIVING_READY } from '@/lib/giving';
 
