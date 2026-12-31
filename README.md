@@ -1,68 +1,58 @@
-# Pray & Work! — Gospel Springs Kitale
+# Gospel Springs Kitale website
 
-A responsive, static event landing page for Gospel Springs Kitale's **Pray & Work!** gathering with guest speaker Pastor Mebo Praise. The event is Sunday, 3 January 2027 at 9:00 AM East Africa Time (UTC+3). The page includes event details, a live countdown, the poster and speaker photo, directions, and an iCalendar download.
+Website for Gospel Springs Kitale, including the **Pray & Work!** event page (Sunday, 3 January 2027, 9:00 AM East Africa Time).
+
+Built with Next.js, React, TypeScript and Material UI. See `docs/website-architecture.md` for the design and structure.
 
 ## Project structure
 
 ```text
-.
-├── index.html
-├── script.js
-├── styles.css
-├── README.md
-└── assets/
-    ├── event-poster.png
-    ├── event-poster.webp
-    ├── pastor-mebo-praise.png
-    └── pastor-mebo-praise.webp
+app/                  Routes: home, event page, placeholder pages
+components/           Header, footer, countdown, calendar button, placeholders
+lib/                  Site data, navigation, event data, palette and MUI theme
+public/assets/        Event poster and speaker photos (PNG with WebP copies)
+tests/                Playwright tests and screenshot capture
+docs/                 Architecture, reference analysis and screenshots
 ```
-
-The PNG files are the source images and provide browser fallbacks. The HTML prefers the matching WebP files where supported. The event poster PNG remains the social sharing image so social crawlers can retrieve a broadly supported image format.
 
 ## Local development
 
-No build step, package manager, framework, or backend is required. From the project root, run:
+Requires Node.js 18.18 or newer.
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open <http://localhost:8000> in a browser. A local HTTP server also makes it easier to check image requests and browser behavior than opening the HTML file directly.
+Other scripts:
 
-## Image optimization
+- `npm run build` builds the production site.
+- `npm run start` serves the production build.
+- `npm run typecheck` runs TypeScript checks.
+- `npm run test:e2e` runs the Playwright suite (builds and starts the site automatically). The first run needs `npx playwright install chromium`.
 
-WebP copies were generated from the supplied PNGs at quality 88, preserving each image's original dimensions and framing:
+Screenshots for review are written to `docs/screenshots/` by `tests/screenshots.spec.ts`.
 
-| Image | PNG source | WebP |
-| --- | ---: | ---: |
-| Event poster (691 × 900) | 692 KB | 88 KB |
-| Pastor Mebo Praise (383 × 570) | 320 KB | 48 KB |
+## Configure the public domain
 
-The page uses `<picture>` with WebP first and the original PNG in `<img>` as fallback. Width and height attributes reserve layout space. The speaker image is lazy-loaded; the poster remains eager because it appears in the hero.
+Set `NEXT_PUBLIC_SITE_URL` to the production address, for example `https://events.example.org`. It is used for canonical links and social previews (`og:url`, `og:image`, `twitter:image`). If it is not set, the current Vercel address is used.
 
-## Configure the public domain and social previews
-
-The `og:url`, `og:image`, and `twitter:image` metadata in `index.html` point to the live site, `https://pray-and-work-kitale.vercel.app`. If the site moves to another domain, update all three.
-
-After deployment, verify that the page URL and poster URL both load publicly over HTTPS and return successful responses. Then use the current sharing preview/debugger for each target platform (such as Facebook Sharing Debugger and the X/Twitter Card validator where available) to request a fresh scrape. WhatsApp generally reads Open Graph metadata when its link preview is generated; send the public URL in a test chat after deployment, and account for cached previews if the metadata was recently changed.
+After deployment, check that `/events/pray-and-work` and `/assets/event-poster.png` load over HTTPS, then request a fresh scrape in the Facebook and X/Twitter preview tools. WhatsApp uses Open Graph tags when it creates a link preview, so cached previews may need time to refresh.
 
 ## Deploy on Vercel
 
-1. Import the existing repository in Vercel (or upload the project through a supported workflow).
-2. Select **Other** as the framework preset.
-3. Keep the build command empty; use the project root as the output directory (`.` if Vercel asks for one).
-4. Deploy the static files, then add the production domain in Vercel and update the metadata URLs above to match it.
-5. Confirm that `/`, `/assets/event-poster.png`, and `/assets/event-poster.webp` are publicly reachable.
+1. In Vercel, import this repository.
+2. Vercel detects Next.js from `vercel.json`. Keep the default build command (`next build`) and output settings.
+3. No environment variables are required. Add `NEXT_PUBLIC_SITE_URL` only if the public domain changes.
+4. Deploy, then add the production domain in Vercel.
+5. Confirm that `/`, `/events/pray-and-work` and `/assets/event-poster.png` are reachable.
 
-## Deploy on Render Static Sites
-
-1. Create a **Static Site** in Render and connect the repository.
-2. Set the publish directory to `.` (the project root). No build command is needed.
-3. Deploy the static files, then configure the production custom domain in Render and update the metadata URLs in `index.html` to match.
-4. Confirm that `/`, `/assets/event-poster.png`, and `/assets/event-poster.webp` are publicly reachable.
-
-Neither host needs environment variables or a server-side runtime for this site.
+The older static-site setup (no build, project root as output) and Render Static Sites no longer work, because the site is now a Next.js app.
 
 ## Test the calendar download
 
-Open the deployed site or local HTTP page, choose **Add event to calendar**, and open the downloaded `.ics` file in a text editor. Check that it contains `DTSTART:20270103T060000Z` (09:00 EAT) and `DTEND:20270103T080000Z` (11:00 EAT), a dynamically generated UTC `DTSTAMP`, and the expected summary, description, and venue. Import it into a calendar application to check that it displays on Sunday, 3 January 2027 at 9:00 AM in the relevant local timezone.
+On `/events/pray-and-work`, choose **Add event to calendar** and open the `.ics` file in a text editor. It should contain `DTSTART:20270103T060000Z` (09:00 EAT) and `DTEND:20270103T080000Z` (11:00 EAT), a generated UTC `DTSTAMP`, and the expected summary, description and venue. Importing it into a calendar app should show Sunday, 3 January 2027 at 9:00 AM in the local timezone.
+
+## Placeholders
+
+Church facts that the church has not yet confirmed are shown as labelled placeholders (for example "To be confirmed"). Do not publish those values until they are verified.
