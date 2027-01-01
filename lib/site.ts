@@ -10,6 +10,17 @@ export const SITE = {
   themeColor: '#090b1c',
 } as const;
 
+// Route and distances checked on Google Maps, 1 January 2027, from the school to the church's map pin.
+export const DIRECTIONS = {
+  summary: 'Near Namanjalala Secondary School, off the Kwanza–Kapenguria Road, Kitale',
+  from: 'From Namanjalala Secondary School (about 600 m):',
+  steps: [
+    'Go to the Kwanza–Kapenguria Road and turn right, away from Kitale town.',
+    'After about 200 m, turn left by Jose petrol station.',
+    'After about 240 m, turn right. The church is about 50 m ahead, on the left.',
+  ],
+} as const;
+
 // Set to true once the church has supplied the home page and section content.
 // While false, "/" redirects to the event page and unfinished links are hidden.
 export const CHURCH_SITE_READY: boolean = true;

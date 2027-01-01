@@ -12,11 +12,14 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import Campaign from '@mui/icons-material/Campaign';
+import Directions from '@/components/Directions';
 import SectionHeading from '@/components/SectionHeading';
 import SubscribeButton from '@/components/SubscribeButton';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import { YOUTUBE_CHANNEL, featuredItem } from '@/lib/youtube';
+import { PRAY_AND_WORK } from '@/lib/event';
 import { GIVING_READY } from '@/lib/giving';
+import { DIRECTIONS } from '@/lib/site';
 import OpenInNew from '@mui/icons-material/OpenInNew';
 import { ImagePlaceholder, ToConfirm } from '@/components/Placeholder';
 import { palette } from '@/lib/palette';
@@ -239,7 +242,9 @@ export default function HomePage() {
           <Grid size={{ xs: 12, md: 7 }}>
             <Card sx={{ p: 4 }}>
               <Stack spacing={2}>
-                <Typography><b>Address:</b> <ToConfirm>To be confirmed</ToConfirm></Typography>
+                <Typography><b>Address:</b> {DIRECTIONS.summary}</Typography>
+                <Directions />
+                <Button href={PRAY_AND_WORK.mapsUrl} target="_blank" rel="noopener" variant="outlined" sx={{ alignSelf: 'flex-start' }}>Open in Google Maps</Button>
                 <Typography><b>Phone / WhatsApp:</b> <ToConfirm>To be confirmed</ToConfirm></Typography>
                 <Typography><b>Email:</b> <ToConfirm>To be confirmed</ToConfirm></Typography>
               </Stack>

@@ -8,7 +8,7 @@ import Chip from '@mui/material/Chip';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { CHURCH_SITE_READY, NAV } from '@/lib/site';
+import { CHURCH_SITE_READY, DIRECTIONS, NAV } from '@/lib/site';
 import { palette } from '@/lib/palette';
 import Brand from './Brand';
 
@@ -25,7 +25,7 @@ export default function SiteFooter() {
               A church community in Kitale, Kenya. All are welcome.
             </Typography>
             {CHURCH_SITE_READY && <Stack spacing={1} sx={{ mt: 3, color: '#c9c6d4' }}>
-              <Typography>Address: <Chip component="span" size="small" label="To be confirmed" sx={chipSx} /></Typography>
+              <Typography>Address: {DIRECTIONS.summary}</Typography>
               <Typography>Phone / WhatsApp: <Chip component="span" size="small" label="To be confirmed" sx={chipSx} /></Typography>
               <Typography>Email: <Chip component="span" size="small" label="To be confirmed" sx={chipSx} /></Typography>
             </Stack>}

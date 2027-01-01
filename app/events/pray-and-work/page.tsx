@@ -16,9 +16,10 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import StarIcon from '@mui/icons-material/AutoAwesome';
 import Countdown from '@/components/Countdown';
 import AddToCalendarButton from '@/components/AddToCalendarButton';
+import Directions from '@/components/Directions';
 import SectionHeading from '@/components/SectionHeading';
 import { PRAY_AND_WORK } from '@/lib/event';
-import { CHURCH_SITE_READY, SITE } from '@/lib/site';
+import { CHURCH_SITE_READY, DIRECTIONS, SITE } from '@/lib/site';
 import { palette } from '@/lib/palette';
 
 const path = '/events/pray-and-work';
@@ -164,7 +165,8 @@ export default function PrayAndWorkPage() {
           <Card sx={{ p: { xs: 3, md: 4 } }}>
             <Stack spacing={3}>
               <DetailRow icon={<AccessTimeIcon />} label="Date & time" primary="Sunday, 3 January 2027" secondary="9:00 AM" />
-              <DetailRow icon={<PlaceIcon />} label="Venue" primary="Gospel Springs Kitale" secondary="Kitale, Kenya" />
+              <DetailRow icon={<PlaceIcon />} label="Venue" primary="Gospel Springs Kitale" secondary={DIRECTIONS.summary} />
+              <Box sx={{ pl: { sm: 8 } }}><Directions /></Box>
               <DetailRow icon={<StarIcon />} label="Guest speaker" primary="Pastor Mebo Praise" secondary="Pray & Work!" />
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
                 <Button

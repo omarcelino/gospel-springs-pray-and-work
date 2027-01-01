@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { CALENDAR_FILE_NAME, CALENDAR_PATH } from '../lib/event';
-import { CHURCH_SITE_READY, EVENT_PATH, NAV, PLACEHOLDER_ROUTES } from '../lib/site';
+import { CHURCH_SITE_READY, DIRECTIONS, EVENT_PATH, NAV, PLACEHOLDER_ROUTES } from '../lib/site';
 
 test('home page is served directly, without a redirect', async ({ request }) => {
   const res = await request.get('/', { maxRedirects: 0 });
@@ -120,5 +120,13 @@ test('no horizontal overflow on the home and event pages', async ({ page }) => {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(1);
+  }
+});
+
+test('directions from the school are on the event and home pages', async ({ page }) => {
+  for (const path of [EVENT_PATH, '/']) {
+    await page.goto(path);
+    await expect(page.getByRole('list', { name: 'Directions to the church' }).getByRole('listitem'), path).toHaveText([...DIRECTIONS.steps]);
+    await expect(page.getByRole('contentinfo'), path).toContainText(DIRECTIONS.summary);
   }
 });
