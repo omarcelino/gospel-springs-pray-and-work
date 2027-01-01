@@ -9,8 +9,8 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { palette } from '@/lib/palette';
 
-type Status = 'idle' | 'sending' | 'check-phone' | 'paid' | 'cancelled' | 'timeout' | 'not-confirmed';
-const messages: Record<Exclude<Status, 'idle' | 'sending'>, string> = {
+type Status = 'idle' | 'sending' | 'check-phone' | 'paid' | 'cancelled' | 'timeout' | 'not-confirmed' | 'refused';
+const messages: Record<Exclude<Status, 'idle' | 'sending' | 'refused'>, string> = {
   'check-phone': 'Check your phone for the M-Pesa prompt. Approve it there with your PIN. Do not enter your PIN on this website.',
   paid: 'Payment confirmed. Thank you for supporting Gospel Springs Kitale.',
   cancelled: 'The M-Pesa request was cancelled. You can start a new request if you still want to give.',
@@ -22,6 +22,7 @@ export default function StkGivingForm({ minAmount, maxAmount }: { minAmount: num
   const [phone, setPhone] = useState('');
   const [amount, setAmount] = useState('');
   const [status, setStatus] = useState<Status>('idle');
+  const [refusal, setRefusal] = useState('');
   const inFlight = useRef(false);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -35,6 +36,13 @@ export default function StkGivingForm({ minAmount, maxAmount }: { minAmount: num
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone, amount }),
       });
+      // No prompt was sent in these cases, so say why instead of "we couldn't confirm this".
+      if ([400, 403, 404, 429, 503].includes(response.status)) {
+        const problem = await response.json().catch(() => null) as { error?: unknown } | null;
+        setRefusal(typeof problem?.error === 'string' ? problem.error : 'Giving is temporarily unavailable. Please try again later.');
+        setStatus('refused');
+        return;
+      }
       if (!response.ok) throw new Error('The request was not accepted.');
       const data = await response.json() as { checkoutRequestId?: string };
       if (!data.checkoutRequestId) throw new Error('The request was not accepted.');
@@ -106,8 +114,8 @@ export default function StkGivingForm({ minAmount, maxAmount }: { minAmount: num
           {status === 'sending' ? 'Sending request…' : status === 'check-phone' ? 'Waiting for confirmation…' : 'Send M-Pesa prompt'}
         </Button>
         {status !== 'idle' && status !== 'sending' && (
-          <Alert severity={status === 'paid' ? 'success' : status === 'check-phone' ? 'info' : status === 'not-confirmed' ? 'warning' : 'info'} role="status" aria-live="polite">
-            {messages[status]}
+          <Alert severity={status === 'paid' ? 'success' : status === 'check-phone' ? 'info' : status === 'not-confirmed' || status === 'refused' ? 'warning' : 'info'} role="status" aria-live="polite">
+            {status === 'refused' ? refusal : messages[status]}
           </Alert>
         )}
       </Stack>

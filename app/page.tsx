@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/NavLink';
 import Image from 'next/image';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';

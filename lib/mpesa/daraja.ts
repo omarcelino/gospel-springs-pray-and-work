@@ -28,7 +28,6 @@ export function getDarajaConfig(env: Record<string, string | undefined> = proces
     (type === 'till' && !env.MPESA_TILL) ||
     !/^\d{5,7}$/.test(env.MPESA_SHORTCODE) ||
     (type === 'till' && !/^\d{5,7}$/.test(env.MPESA_TILL ?? '')) ||
-    env.MPESA_RATE_LIMIT_READY !== 'true' ||
     !Number.isSafeInteger(minAmount) || !Number.isSafeInteger(maxAmount) ||
     minAmount < 1 || maxAmount < minAmount ||
     !/^[A-Za-z0-9_-]{24,256}$/.test(env.MPESA_CALLBACK_SECRET)
@@ -102,6 +101,9 @@ export function mapDarajaResultCode(code: unknown): PaymentStatus {
   return 'not-confirmed';
 }
 
+// Long enough for a slow Daraja reply, short enough to finish inside a Vercel Function.
+const DARAJA_TIMEOUT_MS = 10_000;
+
 type TokenCache = { value: string; expiresAt: number; identity: string };
 let tokenCache: TokenCache | undefined;
 
@@ -110,7 +112,7 @@ async function accessToken(config: DarajaConfig): Promise<string> {
   if (tokenCache && tokenCache.identity === identity && tokenCache.expiresAt > Date.now() + 30_000) return tokenCache.value;
   const url = `${darajaBaseUrl(config)}/oauth/v1/generate?grant_type=client_credentials`;
   const auth = Buffer.from(`${config.consumerKey}:${config.consumerSecret}`, 'utf8').toString('base64');
-  const response = await fetch(url, { headers: { Authorization: `Basic ${auth}` }, cache: 'no-store' });
+  const response = await fetch(url, { headers: { Authorization: `Basic ${auth}` }, cache: 'no-store', signal: AbortSignal.timeout(DARAJA_TIMEOUT_MS) });
   if (!response.ok) throw new Error('Daraja authorization was not confirmed');
   const data = await response.json() as { access_token?: unknown; expires_in?: unknown };
   if (typeof data.access_token !== 'string' || !data.access_token) throw new Error('Daraja authorization was not confirmed');
@@ -119,13 +121,30 @@ async function accessToken(config: DarajaConfig): Promise<string> {
   return tokenCache.value;
 }
 
+// Another server instance can request a token and make this one's cached token invalid.
+async function tokenRejected(response: Response): Promise<boolean> {
+  if (response.status === 401) return true;
+  if (response.status !== 404) return false;
+  const data = await response.clone().json().catch(() => null) as { errorCode?: unknown } | null;
+  return data?.errorCode === '404.001.03';
+}
+
 async function postDaraja(config: DarajaConfig, path: string, body: unknown): Promise<Response> {
+  const response = await postOnce(config, path, body);
+  if (!(await tokenRejected(response))) return response;
+  // A rejected token means nothing was processed, so one retry cannot send a second prompt.
+  tokenCache = undefined;
+  return postOnce(config, path, body);
+}
+
+async function postOnce(config: DarajaConfig, path: string, body: unknown): Promise<Response> {
   const token = await accessToken(config);
   return fetch(`${darajaBaseUrl(config)}${path}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     cache: 'no-store',
+    signal: AbortSignal.timeout(DARAJA_TIMEOUT_MS),
   });
 }
 

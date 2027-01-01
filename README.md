@@ -49,9 +49,23 @@ After deployment, check that `/events/pray-and-work` and `/assets/event-poster.p
 
 The older static-site setup (no build, project root as output) and Render Static Sites no longer work, because the site is now a Next.js app.
 
-## Test the calendar download
+## Calendar file
 
-On `/events/pray-and-work`, choose **Add event to calendar** and open the `.ics` file in a text editor. It should contain `DTSTART:20270103T060000Z` (09:00 EAT) and `DTEND:20270103T100000Z` (13:00 EAT), a generated UTC `DTSTAMP`, and the expected summary, description and venue. Importing it into a calendar app should show Sunday, 3 January 2027 at 9:00 AM in the local timezone.
+**Add event to calendar** links to `/events/pray-and-work/calendar.ics`, and **Add to Google Calendar** is there for in-app browsers that cannot open calendar files. Both are plain links and work without JavaScript. The file should contain `DTSTART:20270103T060000Z` (09:00 EAT) and `DTEND:20270103T100000Z` (13:00 EAT).
+
+When an event detail changes, raise `sequence` and `updated` in `lib/event.ts` so calendar apps accept the new version.
+
+## Security headers
+
+`lib/security.ts` defines the headers and Content Security Policy for every route.
+
+- Most pages are prerendered and served from the CDN, where a per-request nonce is not possible, so their policy allows inline scripts. Scripts, frames and connections from other sites are still blocked.
+- `/giving` takes input, so `middleware.ts` gives it a strict nonce policy and it is rendered per request. Use `components/NavLink.tsx` for links to it, so the page loads afresh with that policy.
+- A new outside service (analytics, maps, a form provider) must be added to the policy or the browser will block it. The Vercel toolbar on preview deployments is blocked too.
+
+## Tests
+
+`npm run test:e2e` builds the site twice: once as it is (port 3000) and once from a temporary copy with giving switched on and made-up settings (port 3100). Nothing contacts Safaricom or Redis.
 
 ## Placeholders
 
@@ -65,10 +79,10 @@ Giving is switched off. `lib/giving.ts` sets `GIVING_READY = false`, so:
 
 - `/giving` shows a placeholder page.
 - No menu item, footer link or home-page button links to giving.
-- `/api/mpesa/stk`, `/api/mpesa/status`, and `/api/mpesa/callback/[secret]` return 404.
+- `/api/mpesa/stk`, `/api/mpesa/status`, and `/api/giving/callback/[token]` return 404.
 - Till, Paybill, Paybill account reference, and Send Money details are all `null`. A manual method appears only when its number and registered name are both set.
 
-M-Pesa settings are listed in `.env.example` (all empty). Add real values only in Vercel project settings or local `.env.local`; never commit them and never use a `NEXT_PUBLIC_` prefix. `MPESA_ENV` must be `sandbox` or `production`, and `MPESA_TYPE` must be `paybill` or `till`. A Till setup also requires `MPESA_TILL`. Set `MPESA_CALLBACK_SECRET` to a random URL-safe secret of at least 24 characters. Set `MPESA_RATE_LIMIT_READY=true` only after the durable WAF limits described below are configured and tested. The amount bounds are whole shillings and default to the Safaricom documented KSh 1–250,000 range; `MPESA_MIN_AMOUNT` and `MPESA_MAX_AMOUNT` can narrow that range.
+M-Pesa settings are listed in `.env.example` (all empty). Add real values only in Vercel project settings or local `.env.local`; never commit them and never use a `NEXT_PUBLIC_` prefix. `MPESA_ENV` must be `sandbox` or `production`, and `MPESA_TYPE` must be `paybill` or `till`. A Till setup also requires `MPESA_TILL`. Set `MPESA_CALLBACK_SECRET` to a random URL-safe secret of at least 24 characters. The secret must not contain `exe`, `cmd`, `sql` or `query`; generate another if it does. The phone prompt also needs the Redis store described below, and an HTTPS `NEXT_PUBLIC_SITE_URL`. The amount bounds are whole shillings and default to the Safaricom documented KSh 1–250,000 range; `MPESA_MIN_AMOUNT` and `MPESA_MAX_AMOUNT` can narrow that range.
 
 ### Sandbox testing
 
@@ -80,15 +94,28 @@ M-Pesa settings are listed in `.env.example` (all empty). Add real values only i
 
 The OAuth token is cached in process memory until shortly before its expiry. Server code sends the STK request and query only; the browser receives the CheckoutRequestID and status. Phone numbers, credentials, access tokens, passkeys, and raw Daraja request bodies are never logged or persisted. The page never accepts an M-Pesa PIN.
 
+### Callback
+
+Safaricom posts results to `/api/giving/callback/<MPESA_CALLBACK_SECRET>`. Integration guides report that Daraja rejects callback addresses containing words such as "mpesa", so keep them out of this path and the domain. The endpoint acknowledges at once, then asks Daraja for the real result. A callback is never proof of payment. A wrong token returns 404.
+
 ### Rate limiting
 
-The phone prompt must not be enabled until durable rate limits are configured for both client IP and a one-way hash of the normalized phone number. The app fails closed when its durable limiter is unavailable. Vercel WAF rate limiting is available as a candidate; owner approval is required before adding its SDK or enabling any usage-priced configuration. A per-IP dashboard rule alone does not satisfy the per-phone limit.
+Limits are kept in Redis, because Vercel Functions share no memory. They live in `lib/mpesa/rate-limit.ts`:
+
+| What | Limit |
+|---|---|
+| Prompts to one phone | 3 in 10 minutes, 10 in 24 hours |
+| Prompts from one IP address | 30 in 10 minutes (people on church Wi-Fi share one address) |
+| Prompts from the whole site | 300 in an hour |
+| Status checks | 90 per payment and 1,800 per IP address in 10 minutes |
+
+To set it up, add Upstash Redis from the Vercel Marketplace and connect it to this project. It sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Check the plan's price and limits first. If the store is missing or down, no prompt is sent. Phone numbers and IP addresses are stored only as keyed hashes and expire within 24 hours.
 
 ### Go-live checklist
 
 1. Obtain and verify the church's Till or Paybill details and registered M-Pesa name. Fill the matching fields in `lib/giving.ts`; do not enable a method until the number and name are verified. Confirm the Paybill account reference if used.
 2. Obtain Safaricom production approval for the Lipa na M-Pesa Online product and the correct production shortcode/Passkey. Set `MPESA_ENV=production` and production credentials in Vercel environment settings only.
-3. Configure the approved durable IP and phone rate limiter, confirm the public HTTPS callback URL, and verify that callback requests are acknowledged while status is confirmed through STK Query.
+3. Connect the Redis store, then check on a real deployment that a fourth prompt to the same phone is refused, that the callback arrives, and that the status is confirmed through STK Query.
 4. Run the full mocked test suite and a controlled live check with church authorization. Confirm the registered name appears correctly on a real prompt, and confirm a payment only from the STK Query result.
 5. Set `GIVING_READY = true` only after the manual details, Daraja settings, rate limits, and production checks are verified. Deploy, then confirm `/giving`, all visible manual instructions, the phone prompt, and every API route.
 

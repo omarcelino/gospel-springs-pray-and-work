@@ -11,7 +11,7 @@ import { PageIntro } from '@/components/Placeholder';
 import ManualGivingMethod from '@/components/giving/ManualGivingMethod';
 import StkGivingForm from '@/components/giving/StkGivingForm';
 import { GIVING_READY, availableManualMethods } from '@/lib/giving';
-import { getDarajaConfig } from '@/lib/mpesa/daraja';
+import { getGivingBackend } from '@/lib/mpesa/backend';
 import { palette } from '@/lib/palette';
 
 export const metadata: Metadata = {
@@ -20,13 +20,16 @@ export const metadata: Metadata = {
   alternates: { canonical: '/giving' },
 };
 
+// Rendered per request so the strict script policy in middleware.ts can use a fresh nonce.
+export const dynamic = 'force-dynamic';
+
 export default function GivingPage() {
   if (!GIVING_READY) {
     return <PageIntro title="Give / Get Involved" note="Giving details will be published once the church has confirmed them. Thank you for your patience." />;
   }
 
   const methods = availableManualMethods();
-  const stkEnabled = getDarajaConfig() !== null;
+  const stk = getGivingBackend()?.config;
 
   return (
     <Box sx={{ py: { xs: 5, md: 9 }, bgcolor: palette.cream }}>
@@ -51,14 +54,14 @@ export default function GivingPage() {
           </Stack>
         )}
 
-        {stkEnabled && (
+        {stk && (
           <>
             {methods.length > 0 && <Divider sx={{ my: 5, borderColor: 'rgba(74,42,108,.18)' }} />}
-            <StkGivingForm minAmount={getDarajaConfig()!.minAmount} maxAmount={getDarajaConfig()!.maxAmount} />
+            <StkGivingForm minAmount={stk.minAmount} maxAmount={stk.maxAmount} />
           </>
         )}
 
-        {!methods.length && !stkEnabled && (
+        {!methods.length && !stk && (
           <Alert severity="info" sx={{ mt: 3 }}>
             Giving setup is not complete yet. Please check back after the church confirms its M-Pesa details.
           </Alert>

@@ -11,7 +11,13 @@ export const PRAY_AND_WORK = {
   speaker: 'Pastor Mebo Praise',
   description: 'Sunday gathering with Pastor Mebo Praise. Theme scripture: Deuteronomy 28:12.',
   uid: 'pray-and-work-20270103@gospelspringskitale',
+  // Raise `sequence` and `updated` whenever a detail changes, so calendars accept the new version.
+  sequence: 1,
+  updated: new Date('2026-12-31T10:15:00Z'),
 } as const;
+
+export const CALENDAR_PATH = '/events/pray-and-work/calendar.ics';
+export const CALENDAR_FILE_NAME = 'pray-and-work-gospel-springs-kitale.ics';
 
 export function escapeIcsText(value: string): string {
   return value
@@ -25,7 +31,35 @@ function toIcsUtc(date: Date): string {
   return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 }
 
-export function buildPrayAndWorkIcs(now: Date = new Date()): string {
+// Calendar lines may hold at most 75 bytes; longer ones continue on a line starting with a space.
+export function foldIcsLine(line: string): string {
+  const encoder = new TextEncoder();
+  let folded = '';
+  let bytes = 0;
+  for (const char of line) {
+    const size = encoder.encode(char).length;
+    if (bytes + size > 75) {
+      folded += '\r\n ';
+      bytes = 1;
+    }
+    folded += char;
+    bytes += size;
+  }
+  return folded;
+}
+
+export function googleCalendarUrl(): string {
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `${PRAY_AND_WORK.title} — ${PRAY_AND_WORK.venue}`,
+    dates: `${toIcsUtc(PRAY_AND_WORK.start)}/${toIcsUtc(PRAY_AND_WORK.end)}`,
+    details: PRAY_AND_WORK.description,
+    location: PRAY_AND_WORK.location,
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
+export function buildPrayAndWorkIcs(now: Date = PRAY_AND_WORK.updated): string {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -34,6 +68,7 @@ export function buildPrayAndWorkIcs(now: Date = new Date()): string {
     'BEGIN:VEVENT',
     `UID:${PRAY_AND_WORK.uid}`,
     `DTSTAMP:${toIcsUtc(now)}`,
+    `SEQUENCE:${PRAY_AND_WORK.sequence}`,
     `DTSTART:${toIcsUtc(PRAY_AND_WORK.start)}`,
     `DTEND:${toIcsUtc(PRAY_AND_WORK.end)}`,
     `SUMMARY:${escapeIcsText('Pray & Work! — Gospel Springs Kitale')}`,
@@ -42,7 +77,7 @@ export function buildPrayAndWorkIcs(now: Date = new Date()): string {
     'END:VEVENT',
     'END:VCALENDAR',
     '',
-  ].join('\r\n');
+  ].map(foldIcsLine).join('\r\n');
 
   // Same guard as the original site: the event times must be exactly as published.
   const required = [

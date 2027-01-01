@@ -1,0 +1,13 @@
+{
+  "MPESA_ENV": "sandbox",
+  "MPESA_TYPE": "paybill",
+  "MPESA_SHORTCODE": "000000",
+  "MPESA_CONSUMER_KEY": "mock-key",
+  "MPESA_CONSUMER_SECRET": "mock-consumer",
+  "MPESA_PASSKEY": "mock-passkey",
+  "MPESA_CALLBACK_SECRET": "test-only-callback-token-000000",
+  "MPESA_MIN_AMOUNT": "10",
+  "MPESA_MAX_AMOUNT": "5000",
+  "KV_REST_API_URL": "https://127.0.0.1:9",
+  "KV_REST_API_TOKEN": "mock-store-token"
+}

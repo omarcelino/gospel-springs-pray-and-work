@@ -72,13 +72,12 @@ test.describe('Daraja request payloads', () => {
     MPESA_PASSKEY: 'mock-passkey',
     MPESA_SHORTCODE: '174379',
     MPESA_CALLBACK_SECRET: 'mock-callback-secret-value-123456789',
-    MPESA_RATE_LIMIT_READY: 'true',
   };
 
   test('Paybill uses CustomerPayBillOnline and Paybill as BusinessShortCode and PartyB', () => {
     const config = getDarajaConfig({ ...baseEnv, MPESA_TYPE: 'paybill' });
     expect(config).not.toBeNull();
-    const payload = buildStkPayload({ config: config!, phone: '254712345678', amount: 100, callbackUrl: 'https://church.example/api/mpesa/callback/secret', timestamp: '20270103090000' });
+    const payload = buildStkPayload({ config: config!, phone: '254712345678', amount: 100, callbackUrl: 'https://church.example/api/giving/callback/token', timestamp: '20270103090000' });
     expect(payload.TransactionType).toBe('CustomerPayBillOnline');
     expect(payload.BusinessShortCode).toBe('174379');
     expect(payload.PartyB).toBe('174379');
@@ -90,7 +89,7 @@ test.describe('Daraja request payloads', () => {
   test('Till uses CustomerBuyGoodsOnline with the HO shortcode and Till as PartyB', () => {
     const config = getDarajaConfig({ ...baseEnv, MPESA_TYPE: 'till', MPESA_TILL: '998877' });
     expect(config).not.toBeNull();
-    const payload = buildStkPayload({ config: config!, phone: '254112345678', amount: 250, callbackUrl: 'https://church.example/api/mpesa/callback/secret', timestamp: '20270103090000' });
+    const payload = buildStkPayload({ config: config!, phone: '254112345678', amount: 250, callbackUrl: 'https://church.example/api/giving/callback/token', timestamp: '20270103090000' });
     expect(payload.TransactionType).toBe('CustomerBuyGoodsOnline');
     expect(payload.BusinessShortCode).toBe('174379');
     expect(payload.PartyB).toBe('998877');
@@ -148,7 +147,6 @@ test('Daraja fetches are mocked and use OAuth then the expected endpoints', asyn
     const config = getDarajaConfig({
       MPESA_ENV: 'sandbox', MPESA_TYPE: 'paybill', MPESA_SHORTCODE: '174379', MPESA_PASSKEY: 'mock-passkey',
       MPESA_CONSUMER_KEY: 'mock-key', MPESA_CONSUMER_SECRET: 'mock-secret', MPESA_CALLBACK_SECRET: 'mock-callback-secret-value-123456789',
-      MPESA_RATE_LIMIT_READY: 'true',
     })!;
     const pushResponse = await sendStkPush(config, buildStkPayload({ config, phone: '254712345678', amount: 100, callbackUrl: 'https://church.example/callback', timestamp: '20270103090000' }));
     expect(pushResponse.ok).toBe(true);

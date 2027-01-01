@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { CALENDAR_FILE_NAME, CALENDAR_PATH } from '../lib/event';
 import { CHURCH_SITE_READY, EVENT_PATH, NAV, PLACEHOLDER_ROUTES } from '../lib/site';
 
 test('home page is served directly, without a redirect', async ({ request }) => {
@@ -68,21 +69,33 @@ test('countdown shows numbers after hydration', async ({ page }) => {
   await expect(timer.getByText('--')).toHaveCount(0);
 });
 
-test('add to calendar downloads a valid .ics file', async ({ page }) => {
-  await page.goto('/events/pray-and-work');
-  // The countdown only shows numbers after hydration, so wait for it before clicking.
-  await expect(page.getByRole('timer', { name: 'Time remaining' }).getByText('--')).toHaveCount(0);
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('button', { name: 'Add event to calendar' }).click(),
-  ]);
-  expect(download.suggestedFilename()).toBe('pray-and-work-gospel-springs-kitale.ics');
-  const path = await download.path();
-  const fs = await import('node:fs/promises');
-  const ics = await fs.readFile(path!, 'utf8');
-  expect(ics).toContain('DTSTART:20270103T060000Z');
-  expect(ics).toContain('DTEND:20270103T100000Z');
-  expect(ics).toContain('LOCATION:Gospel Springs Kitale\\, Kitale\\, Kenya');
+test('add to calendar opens a valid .ics file', async ({ page, request }) => {
+  await page.goto(EVENT_PATH);
+  const link = page.getByRole('link', { name: 'Add event to calendar' });
+  const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+  expect(download.suggestedFilename()).toBe(CALENDAR_FILE_NAME);
+
+  const response = await request.get((await link.getAttribute('href'))!);
+  expect(response.headers()['content-type']).toBe('text/calendar; charset=utf-8');
+  const ics = await response.text();
+  expect(ics.split('\r\n').every(line => Buffer.byteLength(line) <= 75)).toBe(true);
+  expect(ics).not.toMatch(/[^\r]\n/);
+  const unfolded = ics.replace(/\r\n /g, '');
+  expect(unfolded).toContain('DTSTART:20270103T060000Z');
+  expect(unfolded).toContain('DTEND:20270103T100000Z');
+  expect(unfolded).toContain('SEQUENCE:1');
+  expect(unfolded).toContain('LOCATION:Gospel Springs Kitale\\, Kitale\\, Kenya');
+  expect(unfolded).toContain('DESCRIPTION:Sunday gathering with Pastor Mebo Praise. Theme scripture: Deuteronomy 28:12.');
+});
+
+test('the calendar links work without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto(EVENT_PATH);
+  await expect(page.getByRole('link', { name: 'Add event to calendar' })).toHaveAttribute('href', CALENDAR_PATH);
+  const google = new URL((await page.getByRole('link', { name: 'Add to Google Calendar' }).getAttribute('href'))!);
+  expect(google.searchParams.get('dates')).toBe('20270103T060000Z/20270103T100000Z');
+  await context.close();
 });
 
 test('mobile navigation drawer opens and lists the sections', async ({ page, isMobile }) => {

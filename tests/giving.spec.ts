@@ -27,5 +27,5 @@ test('home page hides the giving call to action while giving is switched off', a
 test('giving API routes return 404 while giving is switched off', async ({ request }) => {
   expect((await request.post('/api/mpesa/stk', { data: { phone: '0712345678', amount: '100' } })).status()).toBe(404);
   expect((await request.post('/api/mpesa/status', { data: { checkoutRequestId: 'ws_CO_1234567890' } })).status()).toBe(404);
-  expect((await request.post('/api/mpesa/callback/wrong-secret', { data: {} })).status()).toBe(404);
+  expect((await request.post('/api/giving/callback/any-token', { data: {} })).status()).toBe(404);
 });
