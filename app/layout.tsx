@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { DM_Sans, Playfair_Display } from 'next/font/google';
+import { DM_Mono, Inter } from 'next/font/google';
 import Box from '@mui/material/Box';
 import ThemeRegistry from '@/components/ThemeRegistry';
 import SiteHeader from '@/components/SiteHeader';
@@ -8,8 +8,9 @@ import SiteFooter from '@/components/SiteFooter';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
-const bodyFont = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body', display: 'swap' });
-const displayFont = Playfair_Display({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-display', display: 'swap' });
+const bodyFont = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+// Medium (500) is the heaviest DM Mono made: a higher weight would be a blurry browser imitation.
+const displayFont = DM_Mono({ subsets: ['latin'], weight: '500', style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

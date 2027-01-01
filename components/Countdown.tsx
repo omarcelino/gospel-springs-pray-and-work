@@ -39,7 +39,7 @@ export default function Countdown() {
 
   if (status && status.kind !== 'counting') {
     return (
-      <Typography role="status" sx={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', color: palette.purple, py: 2 }}>
+      <Typography role="status" sx={{ fontFamily: 'var(--font-display), ui-monospace, monospace', fontWeight: 500, letterSpacing: '-0.04em', fontSize: '1.6rem', color: palette.purple, py: 2 }}>
         {status.kind === 'live' ? 'The gathering has begun. Welcome!' : 'Thank you for being part of the gathering!'}
       </Typography>
     );
@@ -53,7 +53,7 @@ export default function Countdown() {
     <Box aria-label="Time remaining" role="timer" sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: { xs: 1, sm: 2 }, maxWidth: 520, mx: 'auto' }}>
       {units.map(([value, label]) => (
         <Box key={label} sx={{ textAlign: 'center', px: { xs: 0.5, sm: 2 }, py: 2, borderRadius: { xs: 2, sm: 3 }, bgcolor: palette.navy, color: palette.cream, border: '1px solid rgba(216,182,108,0.35)' }}>
-          <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '1.8rem', sm: '2.6rem' }, fontWeight: 800, color: palette.gold, lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+          <Typography sx={{ fontFamily: 'var(--font-display), ui-monospace, monospace', fontSize: { xs: '1.8rem', sm: '2.6rem' }, fontWeight: 500, letterSpacing: '-0.04em', color: palette.gold, lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
             {value}
           </Typography>
           <Typography variant="caption" sx={{ letterSpacing: { xs: '0.04em', sm: '0.14em' }, fontSize: { xs: '0.68rem', sm: '0.75rem' } }}>{label}</Typography>
