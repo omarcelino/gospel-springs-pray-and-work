@@ -12,7 +12,7 @@ export function ToConfirm({ children }: { children: string }) {
       component="span"
       size="small"
       label={children}
-      sx={{ bgcolor: 'rgba(216,182,108,0.25)', color: palette.goldDeep, fontWeight: 700, border: `1px dashed ${palette.goldDeep}` }}
+      sx={{ bgcolor: 'rgba(216,182,108,0.25)', color: palette.goldDeep, fontWeight: 700, border: `1px dashed ${palette.goldDeep}`, height: 'auto', py: 0.25, '& .MuiChip-label': { whiteSpace: 'normal' } }}
     />
   );
 }

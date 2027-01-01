@@ -49,7 +49,7 @@ export default function HomePage() {
             <Grid size={{ xs: 12, md: 7 }}>
               <Stack spacing={3}>
                 <Typography variant="overline" sx={{ color: palette.gold }}>Welcome to</Typography>
-                <Typography component="h1" sx={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: { xs: '2.8rem', md: '4.2rem' }, lineHeight: 1.02 }}>
+                <Typography component="h1" sx={{ fontFamily: 'var(--font-display), ui-monospace, monospace', fontWeight: 500, letterSpacing: '-0.04em', fontSize: { xs: '2.8rem', md: '4.2rem' }, lineHeight: 1.02 }}>
                   Gospel Springs <Box component="em" sx={{ color: palette.gold, fontStyle: 'italic' }}>Kitale</Box>
                 </Typography>
                 <Typography sx={{ fontSize: '1.15rem', color: '#e9e4f2', maxWidth: 560 }}>
@@ -94,7 +94,7 @@ export default function HomePage() {
             {STATS.map(label => (
               <Grid key={label} size={{ xs: 6, md: 3 }}>
                 <Card sx={{ p: 3, textAlign: 'center', height: '100%' }}>
-                  <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: '2.6rem', fontWeight: 800, color: palette.purple }}>—</Typography>
+                  <Typography sx={{ fontFamily: 'var(--font-display), ui-monospace, monospace', fontSize: '2.6rem', fontWeight: 500, letterSpacing: '-0.04em', color: palette.purple }}>—</Typography>
                   <Typography variant="overline" color="text.secondary">{label}</Typography>
                   <Box sx={{ mt: 1 }}><ToConfirm>Awaiting verified figure</ToConfirm></Box>
                 </Card>

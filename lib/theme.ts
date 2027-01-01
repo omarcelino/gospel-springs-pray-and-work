@@ -14,9 +14,9 @@ const theme = createTheme({
   shape: { borderRadius: 12 },
   typography: {
     fontFamily: 'var(--font-body), system-ui, sans-serif',
-    h1: { fontFamily: 'var(--font-display), Georgia, serif', fontWeight: 800, letterSpacing: '-0.01em' },
-    h2: { fontFamily: 'var(--font-display), Georgia, serif', fontWeight: 700, letterSpacing: '-0.005em' },
-    h3: { fontFamily: 'var(--font-display), Georgia, serif', fontWeight: 700 },
+    h1: { fontFamily: 'var(--font-display), ui-monospace, monospace', fontWeight: 500, letterSpacing: '-0.04em' },
+    h2: { fontFamily: 'var(--font-display), ui-monospace, monospace', fontWeight: 500, letterSpacing: '-0.04em' },
+    h3: { fontFamily: 'var(--font-display), ui-monospace, monospace', fontWeight: 500, letterSpacing: '-0.03em' },
     button: { textTransform: 'none', fontWeight: 600, letterSpacing: '0.01em' },
     overline: { letterSpacing: '0.16em', fontWeight: 600 },
   },

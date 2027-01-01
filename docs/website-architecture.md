@@ -14,7 +14,7 @@ Tailwind CSS is not used.
 ## Design system
 
 - `lib/palette.ts` holds the identity colours: deep navy `#090b1c`, royal purple `#4a2a6c`, gold `#d8b66c`, cream and light neutral surfaces.
-- `lib/theme.ts` is the customised MUI theme. It replaces MUI's default purple with the Gospel Springs palette, sets Material 3-inspired shapes (12px radius, pill buttons), and uses Playfair Display for headings and DM Sans for body text.
+- `lib/theme.ts` is the customised MUI theme. It replaces MUI's default purple with the Gospel Springs palette, sets Material 3-inspired shapes (12px radius, pill buttons), and uses DM Mono for headings and Inter for body text.
 - Shared components live in `components/`: header with dropdowns and mobile drawer, footer, section heading, and labelled placeholders (`ToConfirm`, `ImagePlaceholder`).
 
 ## Structure and routes

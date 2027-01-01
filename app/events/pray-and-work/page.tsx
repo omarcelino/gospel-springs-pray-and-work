@@ -52,10 +52,10 @@ export default function PrayAndWorkPage() {
             <Grid size={{ xs: 12, md: 6 }}>
               <Stack spacing={3}>
                 <Typography variant="overline" sx={{ color: palette.gold }}>Gospel Springs Kitale presents</Typography>
-                <Typography component="h1" sx={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: { xs: '3.6rem', md: '5.4rem' }, lineHeight: 0.95 }}>
+                <Typography component="h1" sx={{ fontFamily: 'var(--font-display), ui-monospace, monospace', fontWeight: 500, letterSpacing: '-0.04em', fontSize: { xs: '3.6rem', md: '5.4rem' }, lineHeight: 0.95 }}>
                   Pray <Box component="em" sx={{ color: palette.gold, fontStyle: 'italic' }}>&amp;</Box> Work!
                 </Typography>
-                <Typography sx={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.25rem', color: palette.gold }}>
+                <Typography sx={{ fontFamily: 'var(--font-display), ui-monospace, monospace', fontWeight: 500, letterSpacing: '-0.04em', fontStyle: 'italic', fontSize: '1.25rem', color: palette.gold }}>
                   “The Lord will open the heavens, the storehouse of his bounty...”
                 </Typography>
                 <Typography variant="overline" sx={{ color: '#c9c6d4' }}>Deuteronomy 28:12</Typography>
@@ -111,7 +111,7 @@ export default function PrayAndWorkPage() {
           <Card sx={{ mt: 5, p: { xs: 3, md: 4 }, bgcolor: palette.navy, color: palette.cream, borderColor: 'rgba(216,182,108,0.35)' }}>
             <CardContent sx={{ p: 0 }}>
               <Typography variant="overline" sx={{ color: palette.gold }}>This year&apos;s scripture</Typography>
-              <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', fontStyle: 'italic', mt: 1.5, lineHeight: 1.6 }}>
+              <Typography sx={{ fontFamily: 'var(--font-display), ui-monospace, monospace', fontWeight: 500, letterSpacing: '-0.04em', fontSize: '1.3rem', fontStyle: 'italic', mt: 1.5, lineHeight: 1.6 }}>
                 “The Lord will open the heavens, the storehouse of his bounty, to send rain on your land in season and to bless all the work of your hands.”
               </Typography>
               <Typography sx={{ mt: 2, fontWeight: 700, color: palette.gold }}>DEUTERONOMY 28:12</Typography>
